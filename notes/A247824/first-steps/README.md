@@ -22,3 +22,27 @@ Checked on the desk pin (Lean 4.33.1, formal-conjectures 9097e2f90e66), compiled
 each certificate 75-123 s, no sorry, no native_decide; `AuditFirst.lean` prints axioms
 [propext, Classical.choice, Quot.sound] for every start/lower theorem and `resume`.
 Import order: Legendre, LegendreBlocks, QuickLists, Primes4000, Count*, FirstSteps21to27.
+
+## Batch 2: Primes6400 and Steps21to31
+
+`Primes6400.lean` extends Ivan's table to the primes below 6401 (same `extend` lemma, primality = coprime to 80!).
+`Steps21to31.lean` (import after FirstSteps21to27 and the Count files it lists) proves
+
+| theorem | value | cutoff t | pi(t) |
+|---|---|---|---|
+| two21 : (step 21)^[2] 1 | 1077380 | 16769238 | 1077379 |
+| three21 : (step 21)^[3] 1 | 1829966 | 29521950 | 1829965 |
+| two22 | 1294181 | 20396992 | 1294180 |
+| three22 | 2243971 | 36691116 | 2243970 |
+| two23 | 1517311 | 24172955 | 1517310 |
+| two24 | 1747170 | 28097814 | 1747169 |
+| two25 | 1983708 | 32170976 | 1983707 |
+| two26 | 2226754 | 36390676 | 2226753 |
+| two27 | 2477244 | 40762671 | 2477243 |
+| start28 : (step 28)^[1] 1 | 1040258 | 16152146 | 1040257 |
+| start29 | 1119808 | 17474311 | 1119807 |
+| start30 | 1198899 | 18796476 | 1198898 |
+| start31 | 1277680 | 20118641 | 1277679 |
+
+plus `lower_<name>` (bound at every larger slope and later time) and `resume_at`. Certificates 92-242 s each;
+`AuditSteps.lean`: every theorem depends only on [propext, Classical.choice, Quot.sound].
